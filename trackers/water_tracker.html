@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер Воды</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&family=Marck+Script&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --accent-pink: #f06292;
+            --soft-pink: #f8bbd0;
+            --dark-pink: #ad1457;
+            --muted-grey: #9e9e9e;
+            --board-color: #f9f9f9;
+            --ink: #5d4037;
+            --water-blue: #64b5f6;
+            --light-blue: #bbdefb;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .page-content {
+            padding: 10mm;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 8mm;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin: 0;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--muted-grey);
+            margin-top: 2px;
+        }
+
+        .month-line {
+            font-family: 'Marck Script', cursive;
+            font-size: 1.4rem;
+            color: var(--dark-pink);
+            margin-top: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .underline {
+            border-bottom: 1px solid var(--accent-pink);
+            min-width: 60mm;
+            height: 1.4rem;
+        }
+
+        .water-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 15mm;
+            row-gap: 2mm;
+            width: 100%;
+            flex-grow: 1;
+            padding: 0 5mm;
+        }
+
+        .day-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--soft-pink);
+            padding: 1.5mm 0;
+        }
+
+        .day-label {
+            font-family: 'Marck Script', cursive;
+            font-size: 1.2rem;
+            color: var(--ink);
+            width: 20mm;
+        }
+
+        .drops {
+            display: flex;
+            gap: 1mm;
+        }
+
+        .drop {
+            width: 6mm;
+            height: 8mm;
+            cursor: pointer;
+            transition: transform 0.2s;
+            fill: none;
+            stroke: var(--water-blue);
+            stroke-width: 1.5;
+        }
+
+        .drop.active {
+            fill: var(--water-blue);
+        }
+
+        .footer-quote {
+            margin-top: 10mm;
+            font-family: 'Marck Script', cursive;
+            font-size: 1.6rem;
+            color: var(--dark-pink);
+            text-align: center;
+        }
+
+        .footer-brand {
+            margin-top: 5px;
+            font-family: 'Comfortaa', cursive;
+            color: var(--soft-pink);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 0;
+            right: 10mm;
+            width: 12mm;
+            height: 25mm;
+            background: var(--accent-pink);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%);
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .month-line-dashed {
+            border-bottom: 1px dashed var(--soft-pink);
+            flex-grow: 1;
+            height: 5mm;
+        }
+
+        .bottom-section {
+            margin-top: 10mm;
+            width: 100%;
+            display: flex;
+            gap: 5mm;
+            align-items: stretch;
+            padding: 0 5mm;
+            box-sizing: border-box;
+        }
+
+        .goal-box, .month-box {
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            padding: 3mm 5mm;
+            background: var(--board-color);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .goal-box {
+            gap: 4mm;
+        }
+
+        .month-box {
+            gap: 4mm;
+        }
+
+        .month-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+            white-space: nowrap;
+        }
+
+        .month-content {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            width: 100%;
+        }
+
+        .month-line {
+            border-bottom: 1px dashed var(--soft-pink);
+            flex-grow: 1;
+            height: 5mm;
+        }
+
+        .medal-icon {
+            font-size: 2.5rem;
+        }
+
+        .goal-text {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: flex-start;
+            gap: 0.5mm;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-family: 'Comfortaa', cursive;
+            color: var(--soft-pink);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 10mm;
+            box-sizing: border-box;
+        }
+
+        .insta-icon {
+            width: 0.9rem;
+            height: 0.9rem;
+            fill: currentColor;
+        }
+
+        .star {
+            color: #ffe082;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .star.active {
+            color: #ffd700;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .drop {
+                stroke: var(--water-blue) !important;
+            }
+            .drop.active {
+                fill: var(--water-blue) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content">
+        <div class="ribbon"></div>
+        <div class="header">
+            <h1>Трекер воды</h1>
+            <div class="subtitle">мой водный баланс</div>
+        </div>
+
+        <div class="water-grid">
+            <script>
+                const dropSvg = `
+                    <svg class="drop" viewBox="0 0 30 42" onclick="toggleDrop(this)">
+                        <path d="M15 3 Q15 3 25 18 A12 12 0 1 1 5 18 Q15 3 15 3 Z" />
+                    </svg>
+                `;
+
+                for(let i=1; i<=30; i++) {
+                    document.write(`
+                        <div class="day-row">
+                            <div class="day-label">День ${i}</div>
+                            <div class="drops">
+                                ${dropSvg.repeat(3)}
+                            </div>
+                        </div>
+                    `);
+                }
+
+                function toggleDrop(el) {
+                    el.classList.toggle('active');
+                }
+
+                function rate(el, score) {
+                    const parent = el.parentElement;
+                    const stars = parent.querySelectorAll('.star');
+                    stars.forEach((s, idx) => {
+                        if (idx < score) {
+                            s.classList.add('active');
+                            s.innerText = '★';
+                        } else {
+                            s.classList.remove('active');
+                            s.innerText = '☆';
+                        }
+                    });
+                }
+            </script>
+        </div>
+
+        <div class="bottom-section">
+            <div class="month-box">
+                <div class="month-content">
+                    <div class="month-title">Месяц:</div>
+                    <div class="month-line"></div>
+                </div>
+            </div>
+            <div class="goal-box">
+                <span class="medal-icon">🏅</span>
+                <div class="goal-text">
+                    Оценка результата:<br>
+                    <div class="stars" style="margin-top: 1mm;">
+                        <span class="star" onclick="rate(this, 1)">☆</span>
+                        <span class="star" onclick="rate(this, 2)">☆</span>
+                        <span class="star" onclick="rate(this, 3)">☆</span>
+                        <span class="star" onclick="rate(this, 4)">☆</span>
+                        <span class="star" onclick="rate(this, 5)">☆</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="display: flex; align-items: center; gap: 1.5mm;">
+                <svg class="insta-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                olga_kremko
+            </div>
+            <div>Сайт: kremko.pro</div>
+        </div>
+    </div>
+</body>
+</html>

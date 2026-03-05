@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер доходов</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&family=Marck+Script&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --accent-pink: #f06292;
+            --soft-pink: #f8bbd0;
+            --dark-pink: #ad1457;
+            --muted-grey: #9e9e9e;
+            --board-color: #f9f9f9;
+            --ink: #5d4037;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .page-content {
+            padding: 10mm 15mm;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 5mm;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin: 0;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--muted-grey);
+            margin-top: 5px;
+        }
+
+        .instruction {
+            font-size: 0.7rem;
+            color: var(--muted-grey);
+            margin-top: 3mm;
+            font-style: italic;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .month-header-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3mm;
+            width: 100%;
+            margin-top: 5mm;
+        }
+
+        .month-input-box {
+            border: 2px solid var(--muted-grey);
+            border-radius: 5px;
+            height: 8mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--muted-grey);
+            background: var(--board-color);
+        }
+
+        .month-input-box span {
+            opacity: 0.4;
+        }
+
+        .savings-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3mm;
+            width: 100%;
+            margin-top: 2mm;
+        }
+
+        .week-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1mm;
+        }
+
+        .wallet-circle {
+            width: 25mm;
+            height: 18mm;
+            border: 2px solid var(--soft-pink);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: white;
+        }
+
+        .wallet-circle.active {
+            background-color: var(--soft-pink);
+            border-color: var(--accent-pink);
+        }
+
+        .amount-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .wallet-icon {
+            width: 6mm;
+            height: 6mm;
+            fill: none;
+            stroke: var(--accent-pink);
+            stroke-width: 1.5;
+            position: absolute;
+            top: 1mm;
+            right: 1mm;
+            opacity: 0.5;
+        }
+
+        .bottom-section {
+            margin-top: auto;
+            margin-bottom: 5mm;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10mm;
+        }
+
+        .total-box {
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            padding: 4mm 8mm;
+            background: var(--board-color);
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+            margin-bottom: 1mm;
+        }
+
+        .total-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .footer-summary-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3mm;
+            width: 100%;
+            margin-top: 3mm;
+        }
+
+        .total-input-box {
+            border: 2px solid var(--accent-pink);
+            border-radius: 8px;
+            height: 10mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+            background: var(--board-color);
+            box-shadow: 0 2px 4px rgba(240, 98, 146, 0.1);
+        }
+
+        .total-input-box span {
+            opacity: 0.2;
+        }
+
+        .footer {
+            margin-top: 5mm;
+            font-family: 'Comfortaa', cursive;
+            color: var(--soft-pink);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .insta-icon {
+            width: 0.9rem;
+            height: 0.9rem;
+            fill: currentColor;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 0;
+            right: 15mm;
+            width: 15mm;
+            height: 25mm;
+            background: var(--accent-pink);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content">
+        <div class="ribbon"></div>
+        <div class="header">
+            <h1>Трекер доходов</h1>
+            <div class="subtitle">Мой финансовый учет</div>
+        </div>
+
+        <div class="month-header-row">
+            <div class="month-input-box"><span>Месяц:</span></div>
+            <div class="month-input-box"><span>Месяц:</span></div>
+            <div class="month-input-box"><span>Месяц:</span></div>
+            <div class="month-input-box"><span>Месяц:</span></div>
+            <div class="month-input-box"><span>Месяц:</span></div>
+            <div class="month-input-box"><span>Месяц:</span></div>
+        </div>
+
+        <div class="savings-grid">
+            <script>
+                for(let i=1; i<=60; i++) {
+                    document.write(`
+                        <div class="week-item">
+                            <div class="wallet-circle" onclick="toggleTake(this)">
+                                <svg class="wallet-icon" viewBox="0 0 24 24">
+                                    <path d="M20 7h-9c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z"/>
+                                    <path d="M16 12a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                                    <path d="M4 18V6c0-1.1.9-2 2-2h10"/>
+                                </svg>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                function toggleTake(el) {
+                    el.classList.toggle('active');
+                }
+            </script>
+        </div>
+
+        <div class="footer-summary-row">
+            <div class="total-input-box"><span>Всего:</span></div>
+            <div class="total-input-box"><span>Всего:</span></div>
+            <div class="total-input-box"><span>Всего:</span></div>
+            <div class="total-input-box"><span>Всего:</span></div>
+            <div class="total-input-box"><span>Всего:</span></div>
+            <div class="total-input-box"><span>Всего:</span></div>
+        </div>
+
+        <div class="footer">
+            <div style="display: flex; align-items: center; gap: 1.5mm;">
+                <svg class="insta-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                olga_kremko
+            </div>
+            <div>Сайт: kremko.pro</div>
+        </div>
+    </div>
+</body>
+</html>

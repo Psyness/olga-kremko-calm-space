@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 приятных дел на год</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&family=Marck+Script&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --accent-pink: #f06292;
+            --soft-pink: #f8bbd0;
+            --dark-pink: #ad1457;
+            --muted-grey: #9e9e9e;
+            --board-color: #f9f9f9;
+            --ink: #5d4037;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .page-content {
+            padding: 15mm;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 0;
+            right: 15mm;
+            width: 15mm;
+            height: 30mm;
+            background: var(--accent-pink);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 5mm;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.2rem;
+            color: var(--dark-pink);
+            margin: 0;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--muted-grey);
+            margin-top: 5px;
+        }
+
+        .instruction {
+            font-size: 0.75rem;
+            color: var(--muted-grey);
+            margin-top: 3mm;
+            font-style: italic;
+        }
+
+        .things-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 10mm;
+            row-gap: 1.5mm;
+            width: 100%;
+            margin-top: 5mm;
+        }
+
+        .thing-item {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            height: 8mm;
+        }
+
+        .check-circle {
+            width: 6mm;
+            height: 6mm;
+            border: 1.5px solid var(--soft-pink);
+            border-radius: 50%;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .check-circle.active {
+            background-color: var(--soft-pink);
+            border-color: var(--accent-pink);
+        }
+
+        .check-circle.active::after {
+            content: '✓';
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .thing-number {
+            font-size: 0.75rem;
+            color: var(--accent-pink);
+            font-weight: 600;
+            width: 5mm;
+            text-align: right;
+        }
+
+        .thing-line {
+            border-bottom: 1px dashed var(--soft-pink);
+            flex-grow: 1;
+            height: 6mm;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 5mm;
+            font-family: 'Comfortaa', cursive;
+            color: var(--soft-pink);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .insta-icon {
+            width: 0.85rem;
+            height: 0.85rem;
+            fill: currentColor;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content">
+        <div class="ribbon"></div>
+        <div class="header">
+            <h1>50 приятных дел</h1>
+            <div class="subtitle">Список радости на год</div>
+            <div class="instruction">Впишите свои идеи и отмечайте выполненные</div>
+        </div>
+
+        <div class="things-grid">
+            <script>
+                for(let i=1; i<=25; i++) {
+                    // Выводим элементы парами: сначала для левой колонки (i), затем для правой (i + 25)
+                    [i, i + 25].forEach(idx => {
+                        document.write(`
+                            <div class="thing-item">
+                                <div class="check-circle" onclick="this.classList.toggle('active')"></div>
+                                <span class="thing-number">${idx}.</span>
+                                <div class="thing-line"></div>
+                            </div>
+                        `);
+                    });
+                }
+            </script>
+        </div>
+
+        <div class="footer">
+            <div style="display: flex; align-items: center; gap: 1.5mm;">
+                <svg class="insta-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                olga_kremko
+            </div>
+            <div>Сайт: kremko.pro</div>
+        </div>
+    </div>
+</body>
+</html>
