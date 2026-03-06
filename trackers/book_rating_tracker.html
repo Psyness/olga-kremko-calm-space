@@ -39,25 +39,25 @@
         }
 
         .page-content {
-            width: 170mm; /* A4 width (210mm) - 40mm margins */
-            height: 257mm; /* A4 height (297mm) - 40mm margins */
+            width: 170mm; /* 210mm - 20mm*2 */
+            height: 257mm; /* 297mm - 20mm*2 */
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center; /* Centers the whole content block vertically */
+            justify-content: space-between; /* Распределяем контент между верхом и низом */
             position: relative;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 8mm; /* Increased spacing */
+            margin-bottom: 5mm;
             position: relative;
         }
 
         h1 {
             font-family: 'Marck Script', cursive;
-            font-size: 3.2rem; /* Slightly smaller to fit better */
+            font-size: 2.8rem;
             color: var(--dark-pink);
             margin: 0;
         }
@@ -66,39 +66,39 @@
             font-weight: 300;
             letter-spacing: 3px;
             text-transform: uppercase;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--muted-grey);
-            margin-top: 0px;
+            margin-top: 2mm;
         }
 
         .book-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 4mm; /* Tighter gap */
+            gap: 6mm;
             width: 100%;
-            /* Removed flex-grow: 1 to allow vertical centering of the block */
+            flex-grow: 1;
+            align-content: center; /* Центрируем сетку в доступном пространстве */
         }
 
         .book-card {
             background: white;
-            padding: 2.5mm;
+            padding: 3mm;
             border-radius: 8px;
             border: 1px solid #eee;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
         }
 
         .book-visual {
-            width: 34mm; /* Reduced size slightly */
-            height: 40mm; /* Reduced size slightly */
+            width: 30mm;
+            height: 38mm;
             background: var(--board-color);
             border-radius: 2px 6px 6px 2px;
             position: relative;
             overflow: hidden;
             border: 1.5px solid #dcdcdc;
-            margin-bottom: 1.2mm;
+            margin-bottom: 2mm;
             box-shadow: 2px 2px 0 rgba(0,0,0,0.02);
         }
 
@@ -107,7 +107,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 5mm; /* Proportional reduction */
+            width: 4mm;
             height: 100%;
             background: var(--accent-pink);
             border-right: 1px solid rgba(0,0,0,0.05);
@@ -117,10 +117,10 @@
             width: 100%;
             border: none;
             border-bottom: 1px dashed var(--accent-pink);
-            padding: 1.2mm 0;
+            padding: 1.5mm 0;
             text-align: center;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             color: var(--ink);
             outline: none;
             background: transparent;
@@ -132,13 +132,13 @@
 
         .stars {
             display: flex;
-            gap: 1.2mm;
-            margin-top: 1.2mm;
+            gap: 1.5mm;
+            margin-top: 2.5mm;
         }
 
         .star {
             color: #ffe082;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             cursor: pointer;
         }
 
@@ -147,11 +147,11 @@
         }
 
         .footer {
-            margin-top: 15mm; /* Fixed margin for better centering */
+            margin-top: 5mm;
             font-family: 'Comfortaa', cursive;
             color: var(--soft-pink);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
             opacity: 0.8;
             display: flex;
             justify-content: space-between;

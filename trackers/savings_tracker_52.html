@@ -19,7 +19,7 @@
 
         @page {
             size: A4;
-            margin: 0;
+            margin: 20mm 15mm;
         }
 
         body {
@@ -28,20 +28,11 @@
             color: var(--ink);
             margin: 0;
             padding: 0;
-            width: 210mm;
-            height: 297mm;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow: hidden;
             box-sizing: border-box;
         }
 
         .page-content {
-            padding: 10mm 15mm;
             width: 100%;
-            height: 100%;
-            box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -50,13 +41,13 @@
 
         .header {
             text-align: center;
-            margin-bottom: 5mm;
+            margin-bottom: 3mm;
             position: relative;
         }
 
         h1 {
             font-family: 'Marck Script', cursive;
-            font-size: 3.5rem;
+            font-size: 3rem;
             color: var(--dark-pink);
             margin: 0;
         }
@@ -82,15 +73,15 @@
         .month-header-row {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 3mm;
+            gap: 2.5mm;
             width: 100%;
-            margin-top: 5mm;
+            margin-top: 3mm;
         }
 
         .month-input-box {
             border: 2px solid var(--muted-grey);
             border-radius: 5px;
-            height: 8mm;
+            height: 7mm;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -106,7 +97,7 @@
         .savings-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 3mm;
+            gap: 2.5mm;
             width: 100%;
             margin-top: 2mm;
         }
@@ -119,8 +110,8 @@
         }
 
         .wallet-circle {
-            width: 25mm;
-            height: 18mm;
+            width: 22mm;
+            height: 16mm;
             border: 2px solid var(--soft-pink);
             border-radius: 8px;
             display: flex;
@@ -190,15 +181,15 @@
         .footer-summary-row {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 3mm;
+            gap: 2.5mm;
             width: 100%;
-            margin-top: 3mm;
+            margin-top: 2.5mm;
         }
 
         .total-input-box {
             border: 2px solid var(--accent-pink);
             border-radius: 8px;
-            height: 10mm;
+            height: 9mm;
             display: flex;
             flex-direction: column;
             align-items: center;
